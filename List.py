@@ -7,7 +7,7 @@
 # print(my_list[5])  # output = [1, 2, 3]
 
 # #List Slicing
-# print(my_list[2:5]) # Output = [3, 'example', 3.132] The counting starts 1. So 2 is b/w 2 & 3 and 5 is b/w 3.132 and [1, 2, 3]
+# print(my_list[2:5]) # Output = [3, 'example', 3.132] The counting starts 1. So 2 is b/w 2 & 3 and 5 is b/w 3.132 and [1, 2, 3]. For slicing index 0 starts in fron of the 1st number. For slicing we are counting our index in from of the numbers (that's where slicing happens by the way)
 
 # #Modifying list (mutable) - List can be changed by adding or changing: [], .insert(), .append()
 
@@ -132,3 +132,34 @@
 # print(players[-3:]) # output is ['michael', 'florence', 'eli'] Counting is from backward
 # #To Copy a list using slicing
 # print(players[:]) # ['charles', 'martina', 'michael', 'florence', 'eli']
+
+
+# No, you cannot directly index an integer in Python. This is because integers (int) are not subscriptable.
+# In Python, subscriptable means that an object allows you to access its elements using square brackets []
+# A string is subscriptable
+
+# Example of a subscriptable object:
+# Lists: 
+# numbers = [10, 20, 30], 
+print(numbers[0])  # 10
+print(numbers[2])  # 30
+
+# Tuples: 
+ values = (100, 200, 300)
+ print(values[1])  # 200
+
+ # Dictionaries:Notice that dictionaries use keys rather than positional indexes.
+ person = {"name": "John", "age": 25}
+ print(person["name"])  # John
+
+
+# Example of a non-subscriptable object: 
+Integers are not subscriptable.
+number = 12345
+
+print(number[0]) TypeError: 'int' object is not subscriptable
+This happens because Python doesn't allow you to access individual digits of an integer using indexing.
+
+However, converting it to a string works:
+number = 12345
+print(str(number)[0])  # 1
